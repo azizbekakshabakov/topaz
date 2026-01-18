@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: backend
+  threads.virtual.enabled: true
+  main.keep-alive: true
