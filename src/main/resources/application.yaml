@@ -3,3 +3,8 @@ spring:
     name: backend
   threads.virtual.enabled: true
   main.keep-alive: true
+  jackson.property-naming-strategy: SNAKE_CASE
+
+app:
+  elastic:
+    host: "localhost:9200"
