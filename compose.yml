@@ -1,13 +1,15 @@
 services:
-  elastic:
-    image: docker.elastic.co/elasticsearch/elasticsearch:9.2.4
-    container_name: elastic
+  backend_db:
+    image: docker.io/postgres:18.1-alpine3.23
+    container_name: backend_db
     ports:
-      - 9200:9200
+      - "5432:5432"
     environment:
-      discovery.type: single-node
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=backend_db
     volumes:
-      - elastic_data:/usr/share/elasticsearch/data
+      - sql_data:/var/lib/postgresql/data
 
 volumes:
-  elastic_data:
+  sql_data:

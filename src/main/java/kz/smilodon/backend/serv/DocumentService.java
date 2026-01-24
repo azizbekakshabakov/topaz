@@ -1,4 +1,4 @@
-package kz.smilodon.backend.service;
+package kz.smilodon.backend.serv;
 
 import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentSavedDTO;
@@ -11,7 +11,7 @@ public class DocumentService {
         // save to ES
 
 
-        return savedDocument;
+        return null /*savedDocument*/;
     }
 
 }

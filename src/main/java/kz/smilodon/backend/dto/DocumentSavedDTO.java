@@ -1,5 +1,8 @@
 package kz.smilodon.backend.dto;
 
+import kz.smilodon.backend.enumeration.Category;
+import kz.smilodon.backend.enumeration.Country;
+import kz.smilodon.backend.enumeration.Language;
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
@@ -15,8 +18,8 @@ public class DocumentSavedDTO {
     Long publishedTimestamp;
     String url;
     String site;
-    Long countryId;
-    Long languageId;
-    List<Long> categoryIds;
+    Country countryId;
+    Language languageId;
+    List<Category> categoryIds;
 
 }

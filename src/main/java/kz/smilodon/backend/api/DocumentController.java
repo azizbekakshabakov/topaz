@@ -2,7 +2,8 @@ package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentSavedDTO;
-import kz.smilodon.backend.service.DocumentService;
+import kz.smilodon.backend.enumeration.Country;
+import kz.smilodon.backend.serv.DocumentService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -19,8 +20,12 @@ public class DocumentController {
 
     @PostMapping("/add")
     public DocumentSavedDTO addDocument(@RequestBody DocumentAddDTO document) {
+        var savedDoc = new DocumentSavedDTO();
+        savedDoc.setCountryId(Country.USA);
 
-        return documentService.add( document );
+        return savedDoc;
+
+//        return documentService.add( document );
     }
 
 }

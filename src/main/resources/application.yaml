@@ -1,9 +1,22 @@
 spring:
   application:
     name: backend
+  datasource:
+    username: admin
+    password: admin
+    url: "jdbc:postgresql://localhost:5432/backend_db"
+  jpa:
+    hibernate.ddl-auto: update
+
   threads.virtual.enabled: true
   main.keep-alive: true
+
   jackson.property-naming-strategy: SNAKE_CASE
+  jackson:
+    datatype:
+      enum:
+        WRITE_ENUMS_USING_INDEX: true
+        READ_ENUM_KEYS_USING_INDEX: true
 
 app:
   elastic:
