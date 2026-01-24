@@ -10,14 +10,14 @@ import java.util.stream.Stream;
 @Component
 public class FilePathReader {
 
-    public void readAllJson(Path rootDir, FileAction fileAction) {
-        try (Stream<Path> paths = Files.walk(rootDir).parallel()) {
+    public void readAll(Path rootDir, String fileExtension, FileAction fileAction) {
+        try (Stream<Path> paths = Files.walk(rootDir)/*.parallel()*/) {
             paths
                     .filter(Files::isRegularFile)
-                    .filter(p -> p.toString().endsWith(".json"))
+                    .filter(p -> p.toString().endsWith( fileExtension ))
                     .forEach( fileAction::perform );
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch (Exception ex) {
+            throw new RuntimeException(ex);
         }
     }
 

@@ -4,6 +4,6 @@ import java.nio.file.Path;
 
 public interface FileAction {
 
-    void perform(Path filePath);
+    void perform(Path filepath);
 
 }

@@ -1,9 +1,6 @@
 package kz.smilodon.backend.entity;
 
 import jakarta.persistence.*;
-import kz.smilodon.backend.enumeration.Category;
-import kz.smilodon.backend.enumeration.Country;
-import kz.smilodon.backend.enumeration.Language;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
