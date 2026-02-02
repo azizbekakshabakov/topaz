@@ -4,6 +4,7 @@ import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentSavedDTO;
 import kz.smilodon.backend.repo.DocumentRepositoryCustom;
 import kz.smilodon.backend.serv.DocumentService;
+import kz.smilodon.backend.util.SeriesConverter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -21,7 +22,10 @@ public class DocumentController {
 
     @PostMapping("/add")
     public DocumentSavedDTO addDocument(@RequestBody DocumentAddDTO document) {
-        var result = repo.aggregateBy("language", "country");
+        String firstField = "language";
+        String secondField = "country";
+        var result = repo.aggregateBy(firstField, secondField);
+        SeriesConverter.Series series = SeriesConverter.convert( result, firstField, secondField );
 
 
         var savedDoc = new DocumentSavedDTO();
