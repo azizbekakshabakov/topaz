@@ -26,6 +26,7 @@ public class DocumentController {
         String secondField = "country";
         var result = repo.aggregateBy(firstField, secondField);
         SeriesConverter.Series series = SeriesConverter.convert( result, firstField, secondField );
+        var counts = SeriesConverter.sortByTotalCount(result);
 
 
         var savedDoc = new DocumentSavedDTO();

@@ -11,23 +11,16 @@ import java.util.stream.Collectors;
 public class SeriesConverter {
 
     public static Set<Map.Entry<String, Long>> sortByTotalCount(List<DocumentStat> stats) {
-        Set<String> firstFieldValues = new HashSet<>();
-        for (var stat : stats) firstFieldValues.add( stat.getFieldOne() );
-
         Map<String, Long> map = new HashMap<>();
-
-//        for (String firstFieldValue : firstFieldValues) {
-//            map.put(firstFieldValue, 0L);
-//        }
 
         for (var stat : stats) {
             map.merge( stat.getFieldOne(), stat.getCount(), Long::sum );
         }
 
         return map.entrySet().stream()
-                .sorted(Map.Entry.comparingByValue())
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
 //                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
     public static Series convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
