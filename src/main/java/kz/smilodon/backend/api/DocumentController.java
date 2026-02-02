@@ -2,6 +2,7 @@ package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentSavedDTO;
+import kz.smilodon.backend.repo.DocumentRepositoryCustom;
 import kz.smilodon.backend.serv.DocumentService;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -16,9 +17,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class DocumentController {
 
     DocumentService documentService;
+    DocumentRepositoryCustom repo;
 
     @PostMapping("/add")
     public DocumentSavedDTO addDocument(@RequestBody DocumentAddDTO document) {
+        var result = repo.aggregateBy("language", "country");
+
+
         var savedDoc = new DocumentSavedDTO();
         savedDoc.setCountryId(null);
 

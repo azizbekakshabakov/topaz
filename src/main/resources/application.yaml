@@ -20,5 +20,5 @@ spring:
 
 app:
   batch-loader:
-    load-batches: true
+    load-batches: false
     path: "/home/aziz/Work/my_projects/topaz/full_data"
