@@ -10,7 +10,7 @@ import java.util.stream.Collectors;
 
 public class SeriesConverter {
 
-    public static Set<Map.Entry<String, Long>> sortByTotalCount(List<DocumentStat> stats) {
+    public static LinkedHashSet<String> sortByTotalCount(List<DocumentStat> stats) {
         Map<String, Long> map = new HashMap<>();
 
         for (var stat : stats) {
@@ -19,7 +19,7 @@ public class SeriesConverter {
 
         return map.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-//                .map(Map.Entry::getKey)
+                .map(Map.Entry::getKey)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
@@ -27,14 +27,13 @@ public class SeriesConverter {
         var seriesValues = new HashSet<String>();
         for (var stat : stats) seriesValues.add( stat.getFieldTwo() );
 
-        var firstFields = new HashMap<String, Map<String, Long>>();
+        var firstFields = new LinkedHashMap<String, Map<String, Long>>();
+        for (String firstField : sortByTotalCount( stats )) {
+            firstFields.put( firstField, new HashMap<>() );
+        }
+
         for (var stat : stats) {
             var firstField_to_secondField_map = firstFields.get(stat.getFieldOne());
-            if (firstField_to_secondField_map == null) {
-                firstFields.put(stat.getFieldOne(), new HashMap<>());
-                firstField_to_secondField_map = firstFields.get(stat.getFieldOne());
-            }
-
             firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
         }
 
