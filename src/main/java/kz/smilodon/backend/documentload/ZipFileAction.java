@@ -38,8 +38,6 @@ public class ZipFileAction implements FileAction {
 
                 jsonDocumentHandler.handle(jsonNode, filepath);
 
-//                dbModule.save(jsonNode);
-
                 zis.closeEntry();
             }
         } catch (Exception ex) {

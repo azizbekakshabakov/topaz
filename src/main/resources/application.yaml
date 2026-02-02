@@ -19,5 +19,6 @@ spring:
         READ_ENUM_KEYS_USING_INDEX: true
 
 app:
-  elastic:
-    host: "localhost:9200"
+  batch-loader:
+    load-batches: true
+    path: "/home/aziz/Work/my_projects/topaz/full_data"

@@ -24,7 +24,7 @@ public class LocaleUtils {
     private static Optional<String> getDisplayLanguage(String englishLanguageName, Locale languageLocale) {
         final Locale targetLocale = NAME_TO_LOCALE.get( englishLanguageName );
         if (targetLocale == null) {
-            log.error("no locale for language: {}", englishLanguageName);
+            log.trace("no locale for language: {}", englishLanguageName);
             return Optional.empty();
         }
         return Optional.of( targetLocale.getDisplayLanguage( languageLocale ) );

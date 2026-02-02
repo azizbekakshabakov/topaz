@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 public class FilePathReader {
 
     public void readAll(Path rootDir, String fileExtension, FileAction fileAction) {
-        try (Stream<Path> paths = Files.walk(rootDir)/*.parallel()*/) {
+        try (Stream<Path> paths = Files.walk(rootDir).parallel()) {
             paths
                     .filter(Files::isRegularFile)
                     .filter(p -> p.toString().endsWith( fileExtension ))

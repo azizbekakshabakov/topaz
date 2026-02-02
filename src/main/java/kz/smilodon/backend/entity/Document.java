@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.FieldDefaults;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 
 @Getter
@@ -17,9 +18,12 @@ public class Document {
 
     @Id @GeneratedValue
     String id;
+    @Column(columnDefinition = "TEXT")
     String title;
+    @Column(columnDefinition = "TEXT")
     String text;
-    Long publishedTimestamp;
+    ZonedDateTime publishedTimestamp;
+    @Column(columnDefinition = "TEXT")
     String url;
     String site; // get with regex
     String country;
