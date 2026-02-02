@@ -1,15 +1,15 @@
 package kz.smilodon.backend.util;
 
 import kz.smilodon.backend.repo.DocumentStat;
+import lombok.AccessLevel;
+import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SeriesConverter {
 
-    public static void convert(List<DocumentStat> stats) {
+    public static Series convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
         var seriesValues = new HashSet<String>();
         for (var stat : stats) seriesValues.add( stat.getFieldTwo() );
 
@@ -20,20 +20,35 @@ public class SeriesConverter {
                 firstField_to_secondField_map = firstFields.put(stat.getFieldOne(), new HashMap<>());
 
             firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
-
-//            var temp = new HashMap<>();
-//            temp.put(stat.getFieldOne(), )
-//            stat.g
         }
 
+        List<Node> nodes = new ArrayList<>();
         for (var firstField : firstFields.entrySet()) {
+            List<Long> seriesCounts = new ArrayList<>();
             for (var seriesValue : seriesValues) {
                 Long count = firstField.getValue().getOrDefault(seriesValue, 0L);
-
+                seriesCounts.add( count );
             }
+            nodes.add( new Node(firstField.getKey(), seriesCounts) );
         }
+
+        return new Series(fieldName, seriesFieldName, seriesValues, nodes);
     }
 
-//    private static record
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
+    public static class Series {
+        String field;
+        String seriesField;
+        Set<String> seriesValues;
+        List<Node> nodes;
+    }
+
+    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+    @RequiredArgsConstructor
+    public static class Node {
+        String value;
+        List<Long> seriesCounts;
+    }
 
 }
