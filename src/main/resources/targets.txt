@@ -1,0 +1,97 @@
+{
+    "range": [2023, 2024, 2025],
+    "field": "language",
+    "values": {
+        "russian": [45, 76, 3745],
+        "english": {...}
+    }
+}
+
+[
+  { "year": 2023, "русский": 45, "английский": 12 },
+  { "year": 2024, "русский": 76, "английский": 34 },
+  { "year": 2025, "русский": 3745, "английский": 56 }
+]
+
+{
+    "field": "домен",
+    "series_field": "дата",
+    "nodes": [
+        {
+            "value": "vk.com",
+            "series_values": ["2025", "2026", "2027"],
+            "series_counts": [34569, 6785, 3546]
+        },
+    ]
+}
+
+{
+    "field": "язык",
+    "series_field": "страна",
+    "series_values": ["Россия", "Казахстан", "Беларусь"],
+    "nodes": [
+        {
+            "value": "русский",
+            "series_counts": [45665, 35685, 87487]
+        },
+    ]
+}
+
+{
+    "field": "язык",
+    "nodes": [
+        {
+            "value": "русский",
+            "count": 87645,
+        },
+    ]
+}
+
+--------------------------
+{
+    "field": "язык",
+    "series_field": "страна",
+    "nodes": [
+        {
+            "value": "русский",
+            "series": [
+                {
+                    "series_value": "Россия",
+                    "series_count": 45665
+                },
+                {
+                    "series_value": "Казахстан",
+                    "series_count": 35685
+                },
+                {
+                    "series_value": "Беларусь",
+                    "series_count": 87487
+                }
+            ]
+        },
+    ]
+}
+
+
+
+// ranged analytics
+select language, extract(YEAR FROM published_timestamp) as year, count(*) from document_t group by language, year order by language, year;
+
+// nested analytics
+select language, country, count(*) from document_t where country <> 'Соединенные Штаты' group by language, country order by language, country;
+
+
+
+// chart ideas
+
+// line chart
+language by date (day, week, month, year)
+
+// pie chart
+language
+
+// bar chart
+
+
+// double group by
+select language, country, count(*) from document_t GROUP BY GROUPING SETS ((language, country), (language)) order by language, country;
