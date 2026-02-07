@@ -1,6 +1,5 @@
 package kz.smilodon.backend.documentload;
 
-import kz.smilodon.backend.repo.DocumentRepo;
 import kz.smilodon.backend.serv.JsonDocumentHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +18,6 @@ import java.nio.file.Path;
 public class JsonFileAction implements FileAction {
 
     ObjectMapper mapper;
-    DocumentRepo documentRepo;
     JsonDocumentHandler jsonDocumentHandler;
 
     @Override

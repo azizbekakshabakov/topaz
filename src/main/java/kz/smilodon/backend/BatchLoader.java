@@ -27,7 +27,7 @@ public class BatchLoader implements CommandLineRunner {
     String path;
 
     @Override
-    public void run(String @NonNull ... args) throws Exception {
+    public void run(String @NonNull ... args) {
         log.info("Starting loading batches");
 
         reader.readAll( Path.of(path), ".zip", zipFileAction );
