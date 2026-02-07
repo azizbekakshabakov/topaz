@@ -1,9 +1,8 @@
 package kz.smilodon.backend.util;
 
+import kz.smilodon.backend.dto.NodeDTO;
+import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.repo.DocumentStat;
-import lombok.AccessLevel;
-import lombok.RequiredArgsConstructor;
-import lombok.experimental.FieldDefaults;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -13,9 +12,7 @@ public class SeriesConverter {
     public static LinkedHashSet<String> sortByTotalCount(List<DocumentStat> stats) {
         Map<String, Long> map = new HashMap<>();
 
-        for (var stat : stats) {
-            map.merge( stat.getFieldOne(), stat.getCount(), Long::sum );
-        }
+        for (var stat : stats) map.merge( stat.getFieldOne(), stat.getCount(), Long::sum );
 
         return map.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
@@ -23,51 +20,29 @@ public class SeriesConverter {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
-    public static Series convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
+    public static SeriesDTO convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
         var seriesValues = new HashSet<String>();
         for (var stat : stats) seriesValues.add( stat.getFieldTwo() );
 
         var firstFields = new LinkedHashMap<String, Map<String, Long>>();
-        for (String firstField : sortByTotalCount( stats )) {
-            firstFields.put( firstField, new HashMap<>() );
-        }
+        for (String firstField : sortByTotalCount( stats )) firstFields.put( firstField, new HashMap<>() );
 
         for (var stat : stats) {
             var firstField_to_secondField_map = firstFields.get(stat.getFieldOne());
             firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
         }
 
-        List<Node> nodes = new ArrayList<>();
-//        sortByTotalCount( stats );
+        List<NodeDTO> nodes = new ArrayList<>();
         for (Map.Entry< String, Map<String, Long> > firstField : firstFields.entrySet()) {
             List<Long> seriesCounts = new ArrayList<>();
             for (var seriesValue : seriesValues) {
                 Long count = firstField.getValue().getOrDefault(seriesValue, 0L);
                 seriesCounts.add( count );
             }
-            nodes.add( new Node(firstField.getKey(), seriesCounts) );
+            nodes.add( new NodeDTO(firstField.getKey(), seriesCounts) );
         }
 
-        // sort
-
-
-        return new Series(fieldName, seriesFieldName, seriesValues, nodes);
-    }
-
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor
-    public static class Series {
-        String field;
-        String seriesField;
-        Set<String> seriesValues;
-        List<Node> nodes;
-    }
-
-    @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
-    @RequiredArgsConstructor
-    public static class Node {
-        String value;
-        List<Long> seriesCounts;
+        return new SeriesDTO(fieldName, seriesFieldName, seriesValues, nodes);
     }
 
 }

@@ -2,6 +2,7 @@ package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentSavedDTO;
+import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.repo.DocumentRepositoryCustom;
 import kz.smilodon.backend.serv.DocumentService;
 import kz.smilodon.backend.util.SeriesConverter;
@@ -15,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @RestController
-public class DocumentController {
+public class DocumentApi {
 
     DocumentService documentService;
     DocumentRepositoryCustom repo;
@@ -25,7 +26,7 @@ public class DocumentController {
         String firstField = "language";
         String secondField = "country";
         var result = repo.aggregateBy(firstField, secondField);
-        SeriesConverter.Series series = SeriesConverter.convert( result, firstField, secondField );
+        SeriesDTO series = SeriesConverter.convert( result, firstField, secondField );
         var counts = SeriesConverter.sortByTotalCount(result);
 
 
