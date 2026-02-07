@@ -8,6 +8,7 @@ services:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=admin
       - POSTGRES_DB=topaz_db
+      - PGDATA=/var/lib/postgresql/data
     volumes:
       - sql_data:/var/lib/postgresql/data
   topaz:
@@ -16,8 +17,13 @@ services:
     ports:
       - "8080:8080"
     environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://topaz_db:5432/topaz_db
       - LOAD_BATCHES=true
-      - BATCHES_PATH
+      - BATCHES_PATH=/app/data
+    depends_on:
+      - topaz_db
+    volumes:
+      - /home/aziz/Work/my_projects/topaz/full_data:/app/data
 
 volumes:
   sql_data:
