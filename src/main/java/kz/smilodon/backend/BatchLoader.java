@@ -1,6 +1,7 @@
 package kz.smilodon.backend;
 
 import kz.smilodon.backend.documentload.FileAction;
+import kz.smilodon.backend.repo.DocumentRepo;
 import kz.smilodon.backend.util.FilePathReader;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,7 @@ import java.nio.file.Path;
 @ConditionalOnBooleanProperty("app.batch-loader.load-batches")
 public class BatchLoader implements CommandLineRunner {
 
+    final DocumentRepo docRepo;
     final FilePathReader reader;
     final FileAction zipFileAction;
     @Value("${app.batch-loader.path}")
@@ -30,8 +32,19 @@ public class BatchLoader implements CommandLineRunner {
     public void run(String @NonNull ... args) {
         log.info("Starting loading batches");
 
+        if ( isDataAlreadyExists() ) {
+            log.info("Docs already exist; skipped batch loading");
+            return;
+        }
+
         reader.readAll( Path.of(path), ".zip", zipFileAction );
 
         log.info("Finished loading batches");
+    }
+
+    private boolean isDataAlreadyExists() {
+        long docCount = docRepo.count();
+
+        return docCount > 0;
     }
 }
