@@ -27,12 +27,36 @@
 
 {
     "field": "язык",
+    "field_values": ["русский", "английский", "казахский"],
     "series_field": "страна",
-    "series_values": ["Россия", "Казахстан", "Беларусь"],
     "nodes": [
         {
-            "value": "русский",
-            "series_counts": [45665, 35685, 87487]
+            "value": "Россия",
+            "series_counts": [45665, 0, 87487]
+        },
+    ]
+}
+
+{
+    "field": "язык",
+    "field_values": ["русский", "английский"],
+    "series_field": "страна",
+    "nodes": [
+        {
+            "value": "Россия",
+            "series_counts": [1, 0]
+        },
+        {
+            "value": "Казахстан",
+            "series_counts": [2, 0]
+        },
+        {
+            "value": "США",
+            "series_counts": [0, 3]
+        },
+        {
+            "value": "Канада",
+            "series_counts": [0, 4]
         },
     ]
 }

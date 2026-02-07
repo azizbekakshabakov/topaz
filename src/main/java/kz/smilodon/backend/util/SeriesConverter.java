@@ -21,28 +21,29 @@ public class SeriesConverter {
     }
 
     public static SeriesDTO convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
-        var seriesValues = new HashSet<String>();
-        for (var stat : stats) seriesValues.add( stat.getFieldTwo() );
+        var sortedFieldOneDistinctValues = sortByTotalCount( stats );
+        var fieldTwoDistinctValues = new HashSet<String>();
+        for (var stat : stats) fieldTwoDistinctValues.add( stat.getFieldTwo() );
 
-        var firstFields = new LinkedHashMap<String, Map<String, Long>>();
-        for (String firstField : sortByTotalCount( stats )) firstFields.put( firstField, new HashMap<>() );
+        var fullMap = new LinkedHashMap<String, Map<String, Long>>();
+        for (String firstField : sortedFieldOneDistinctValues) fullMap.put( firstField, new HashMap<>() );
 
         for (var stat : stats) {
-            var firstField_to_secondField_map = firstFields.get(stat.getFieldOne());
+            var firstField_to_secondField_map = fullMap.get(stat.getFieldOne());
             firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
         }
 
         List<NodeDTO> nodes = new ArrayList<>();
-        for (Map.Entry< String, Map<String, Long> > firstField : firstFields.entrySet()) {
+        for (String fieldTwoValue : fieldTwoDistinctValues) {
             List<Long> seriesCounts = new ArrayList<>();
-            for (var seriesValue : seriesValues) {
-                Long count = firstField.getValue().getOrDefault(seriesValue, 0L);
+            for (String fieldOneValue : sortedFieldOneDistinctValues) {
+                Long count = fullMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
                 seriesCounts.add( count );
             }
-            nodes.add( new NodeDTO(firstField.getKey(), seriesCounts) );
+            nodes.add( new NodeDTO(fieldTwoValue, seriesCounts) );
         }
 
-        return new SeriesDTO(fieldName, seriesFieldName, seriesValues, nodes);
+        return new SeriesDTO(fieldName, sortedFieldOneDistinctValues, seriesFieldName, nodes);
     }
 
 }

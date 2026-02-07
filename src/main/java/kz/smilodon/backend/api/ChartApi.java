@@ -5,19 +5,20 @@ import kz.smilodon.backend.serv.SeriesServ;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-@RestController("/api/v1/chart")
+@RequestMapping("/api/v1/chart")
+@RestController
 public class ChartApi {
 
     SeriesServ serv;
 
     @GetMapping("/series")
-    public SeriesDTO getSeries(String firstField, String secondField) {
-        return serv.getSeries(firstField, secondField);
+    public SeriesDTO getSeries(@RequestParam("first_field") String firstField, @RequestParam("second_field") String secondField) {
+        var result = serv.getSeries(firstField, secondField);
+        return result;
     }
 
 }
