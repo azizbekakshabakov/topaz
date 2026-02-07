@@ -1,4 +1,4 @@
-package kz.smilodon.backend;
+package kz.smilodon.backend.expt;
 
 public class InsufficientDocumentException extends Exception {
     public InsufficientDocumentException(String message) {

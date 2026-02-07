@@ -18,11 +18,10 @@ public class SeriesServ {
 
     DocumentRepositoryCustom repo;
 
-    public void getSeries(String firstField, String secondField) {
+    public SeriesDTO getSeries(String firstField, String secondField) {
 
         List<DocumentStat> result = repo.aggregateBy( firstField, secondField );
-        SeriesDTO series = SeriesConverter.convert( result, firstField, secondField );
-//        var counts = SeriesConverter.sortByTotalCount(result);
+        return SeriesConverter.convert( result, firstField, secondField );
     }
 
 }

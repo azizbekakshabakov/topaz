@@ -1,7 +1,7 @@
 package kz.smilodon.backend.serv;
 
 import jakarta.transaction.Transactional;
-import kz.smilodon.backend.InsufficientDocumentException;
+import kz.smilodon.backend.expt.InsufficientDocumentException;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.map.CategoryTranslations;
 import kz.smilodon.backend.repo.DocumentRepo;

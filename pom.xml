@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>kz.smilodon</groupId>
-	<artifactId>backend</artifactId>
+	<artifactId>topaz</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>backend</name>
+	<name>topaz</name>
 	<description>Demo project for Spring Boot</description>
 	<url/>
 	<licenses>

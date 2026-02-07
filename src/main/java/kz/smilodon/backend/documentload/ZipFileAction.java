@@ -1,6 +1,5 @@
 package kz.smilodon.backend.documentload;
 
-import kz.smilodon.backend.InsufficientDocumentException;
 import kz.smilodon.backend.serv.JsonDocumentHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
