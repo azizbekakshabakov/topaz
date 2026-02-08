@@ -18,7 +18,7 @@ class SeriesConverterTest {
                 new DocumentStat("английский", "Канада", 4L)
         );
 
-        var result = SeriesConverter.convert(stats, "language", "country");
+        var result = SeriesConverter.convert(stats, "language", "country", 10);
 
         return;
     }

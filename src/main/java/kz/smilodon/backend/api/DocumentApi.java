@@ -23,12 +23,6 @@ public class DocumentApi {
 
     @PostMapping("/add")
     public DocumentSavedDTO addDocument(@RequestBody DocumentAddDTO document) {
-        String firstField = "language";
-        String secondField = "country";
-        var result = repo.aggregateBy(firstField, secondField);
-        SeriesDTO series = SeriesConverter.convert( result, firstField, secondField );
-        var counts = SeriesConverter.sortByTotalCount(result);
-
 
         var savedDoc = new DocumentSavedDTO();
         savedDoc.setCountryId(null);

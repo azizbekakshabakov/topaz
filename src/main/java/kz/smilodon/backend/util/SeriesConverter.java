@@ -20,8 +20,10 @@ public class SeriesConverter {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
-    public static SeriesDTO convert(List<DocumentStat> stats, String fieldName, String seriesFieldName) {
-        var sortedFieldOneDistinctValues = sortByTotalCount( stats );
+    public static SeriesDTO convert(List<DocumentStat> stats, String fieldName, String seriesFieldName, int entryAmount) {
+        var sortedFieldOneDistinctValues = sortByTotalCount( stats ).stream()
+                .limit( entryAmount )
+                .collect(Collectors.toCollection( LinkedHashSet::new ));
         var fieldTwoDistinctValues = new HashSet<String>();
         for (var stat : stats) fieldTwoDistinctValues.add( stat.getFieldTwo() );
 
@@ -29,8 +31,9 @@ public class SeriesConverter {
         for (String firstField : sortedFieldOneDistinctValues) fullMap.put( firstField, new HashMap<>() );
 
         for (var stat : stats) {
-            var firstField_to_secondField_map = fullMap.get(stat.getFieldOne());
-            firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
+            var firstField_to_secondField_map = fullMap.get( stat.getFieldOne() );
+            if (firstField_to_secondField_map != null)
+                firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
         }
 
         List<NodeDTO> nodes = new ArrayList<>();
@@ -40,7 +43,8 @@ public class SeriesConverter {
                 Long count = fullMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
                 seriesCounts.add( count );
             }
-            nodes.add( new NodeDTO(fieldTwoValue, seriesCounts) );
+            if ( seriesCounts.stream().anyMatch(aSeriesValue -> aSeriesValue > 0) ) // skip a node with all 0 values in its series
+                nodes.add( new NodeDTO(fieldTwoValue, seriesCounts) );
         }
 
         return new SeriesDTO(fieldName, sortedFieldOneDistinctValues, seriesFieldName, nodes);

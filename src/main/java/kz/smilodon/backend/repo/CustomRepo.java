@@ -64,7 +64,7 @@ public class CustomRepo implements DocumentRepositoryCustom {
         return switch (field) {
             case "language" -> root.get("language");
             case "country"  -> root.get("country");
-            case "city"     -> root.get("city");
+            case "site"     -> root.get("site");
             case "age"      -> root.get("age");
             default -> throw new IllegalArgumentException(
                     "Unsupported field: " + field

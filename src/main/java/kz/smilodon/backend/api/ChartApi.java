@@ -16,9 +16,12 @@ public class ChartApi {
     SeriesServ serv;
 
     @GetMapping("/series")
-    public SeriesDTO getSeries(@RequestParam("first_field") String firstField, @RequestParam("second_field") String secondField) {
-        var result = serv.getSeries(firstField, secondField);
-        return result;
+    public SeriesDTO getSeries(
+            @RequestParam("first_field") String firstField,
+            @RequestParam("second_field") String secondField,
+            @RequestParam("entry_amount") Integer entryAmount
+    ) {
+        return serv.getSeries(firstField, secondField, entryAmount);
     }
 
 }
