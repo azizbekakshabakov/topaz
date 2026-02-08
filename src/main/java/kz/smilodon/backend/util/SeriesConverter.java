@@ -11,7 +11,7 @@ public class SeriesConverter {
 
     private static final int ELEMENTS_IN_ONE_BAR = 7;
 
-    public static LinkedHashSet<String> sortFirstFieldByTotalCount(List<DocumentStat> stats) {
+    private static LinkedHashSet<String> sortFirstFieldByTotalCount(List<DocumentStat> stats) {
         Map<String, Long> map = new HashMap<>();
 
         for (var stat : stats) map.merge( stat.getFieldOne(), stat.getCount(), Long::sum );
@@ -22,7 +22,7 @@ public class SeriesConverter {
                 .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 
-    public static LinkedHashSet<String> sortSecondFieldByTotalCount(List<DocumentStat> stats) {
+    private static LinkedHashSet<String> sortSecondFieldByTotalCount(List<DocumentStat> stats) {
         Map<String, Long> map = new HashMap<>();
 
         for (var stat : stats) map.merge( stat.getFieldTwo(), stat.getCount(), Long::sum );

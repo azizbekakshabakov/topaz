@@ -40,10 +40,10 @@ public class CustomRepo implements DocumentRepositoryCustom {
         ));
 
         // WHERE country <> 'Соединенные Штаты'
-        cq.where(cb.notEqual(
-                root.get("country"),
-                "Соединенные Штаты"
-        ));
+//        cq.where(cb.notEqual(
+//                root.get("country"),
+//                "Соединенные Штаты"
+//        ));
 
         // GROUP BY
         cq.groupBy(field1, field2);
