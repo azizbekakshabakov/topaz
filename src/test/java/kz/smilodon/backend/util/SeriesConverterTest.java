@@ -20,7 +20,7 @@ class SeriesConverterTest {
 
         var result = SeriesConverter.convert(stats, "language", "country", 10);
 
-        return;
+        assertNotNull( result );
     }
 
 }

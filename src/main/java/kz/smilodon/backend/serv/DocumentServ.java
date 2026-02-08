@@ -5,7 +5,7 @@ import kz.smilodon.backend.dto.DocumentSavedDTO;
 import org.springframework.stereotype.Service;
 
 @Service
-public class DocumentService {
+public class DocumentServ {
 
     public DocumentSavedDTO add(DocumentAddDTO document) {
         // save to ES
