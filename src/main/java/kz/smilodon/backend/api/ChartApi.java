@@ -5,8 +5,10 @@ import kz.smilodon.backend.serv.SeriesServ;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/chart")
@@ -21,6 +23,7 @@ public class ChartApi {
             @RequestParam("second_field") String secondField,
             @RequestParam("entry_amount") Integer entryAmount
     ) {
+        log.info("Got a request");
         return serv.getSeries(firstField, secondField, entryAmount);
     }
 
