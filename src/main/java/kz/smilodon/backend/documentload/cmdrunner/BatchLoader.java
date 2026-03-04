@@ -1,4 +1,4 @@
-package kz.smilodon.backend;
+package kz.smilodon.backend.documentload.cmdrunner;
 
 import kz.smilodon.backend.documentload.FileAction;
 import kz.smilodon.backend.repo.DocumentRepo;
