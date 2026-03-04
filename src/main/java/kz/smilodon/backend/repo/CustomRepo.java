@@ -27,9 +27,11 @@ public class CustomRepo implements DocumentRepositoryCustom {
         CriteriaQuery<DocumentStat> cq = cb.createQuery(DocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
-        // 🔐 WHITELIST FIELDS (CRITICAL)
-        Path<String> field1 = resolveField(root, groupField1);
-        Path<String> field2 = resolveField(root, groupField2);
+        // fields for analytics
+        Path<String> field1 = root.get( groupField1 );
+        Path<String> field2 = root.get( groupField2 );
+//        Path<String> field1 = resolveField(root, groupField1);
+//        Path<String> field2 = resolveField(root, groupField2);
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
