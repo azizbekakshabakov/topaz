@@ -1,4 +1,4 @@
-package kz.smilodon.backend.documentload.map;
+package kz.smilodon.backend.documentbootstrap.map;
 
 import java.util.Map;
 

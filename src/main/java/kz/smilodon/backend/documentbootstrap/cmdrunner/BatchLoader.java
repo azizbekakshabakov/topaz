@@ -1,6 +1,6 @@
-package kz.smilodon.backend.documentload.cmdrunner;
+package kz.smilodon.backend.documentbootstrap.cmdrunner;
 
-import kz.smilodon.backend.documentload.FileAction;
+import kz.smilodon.backend.documentbootstrap.FileAction;
 import kz.smilodon.backend.repo.DocumentRepo;
 import kz.smilodon.backend.util.FilePathReader;
 import lombok.AccessLevel;

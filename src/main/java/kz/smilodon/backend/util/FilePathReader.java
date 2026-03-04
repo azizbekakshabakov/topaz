@@ -1,6 +1,6 @@
 package kz.smilodon.backend.util;
 
-import kz.smilodon.backend.documentload.FileAction;
+import kz.smilodon.backend.documentbootstrap.FileAction;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Files;

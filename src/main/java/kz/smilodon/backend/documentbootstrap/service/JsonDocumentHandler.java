@@ -1,9 +1,9 @@
-package kz.smilodon.backend.documentload.service;
+package kz.smilodon.backend.documentbootstrap.service;
 
 import jakarta.transaction.Transactional;
 import kz.smilodon.backend.expt.InsufficientDocumentException;
 import kz.smilodon.backend.entity.Document;
-import kz.smilodon.backend.documentload.map.CategoryTranslations;
+import kz.smilodon.backend.documentbootstrap.map.CategoryTranslations;
 import kz.smilodon.backend.repo.DocumentRepo;
 import kz.smilodon.backend.util.LocaleUtils;
 import lombok.AccessLevel;

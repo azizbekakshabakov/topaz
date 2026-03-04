@@ -1,6 +1,6 @@
-package kz.smilodon.backend.documentload;
+package kz.smilodon.backend.documentbootstrap;
 
-import kz.smilodon.backend.documentload.service.JsonDocumentHandler;
+import kz.smilodon.backend.documentbootstrap.service.JsonDocumentHandler;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;

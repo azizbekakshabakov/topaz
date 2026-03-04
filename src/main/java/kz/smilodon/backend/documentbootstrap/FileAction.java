@@ -1,4 +1,4 @@
-package kz.smilodon.backend.documentload;
+package kz.smilodon.backend.documentbootstrap;
 
 import java.nio.file.Path;
 
