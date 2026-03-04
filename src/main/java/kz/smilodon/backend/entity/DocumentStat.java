@@ -1,4 +1,4 @@
-package kz.smilodon.backend.repo;
+package kz.smilodon.backend.entity;
 
 import lombok.AccessLevel;
 import lombok.Getter;

@@ -2,7 +2,7 @@ package kz.smilodon.backend.util;
 
 import kz.smilodon.backend.dto.NodeDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
-import kz.smilodon.backend.repo.DocumentStat;
+import kz.smilodon.backend.entity.DocumentStat;
 
 import java.util.*;
 import java.util.stream.Collectors;

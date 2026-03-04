@@ -1,6 +1,6 @@
 package kz.smilodon.backend.util;
 
-import kz.smilodon.backend.repo.DocumentStat;
+import kz.smilodon.backend.entity.DocumentStat;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

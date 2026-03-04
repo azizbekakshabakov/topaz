@@ -7,12 +7,13 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
 import kz.smilodon.backend.entity.Document;
+import kz.smilodon.backend.entity.DocumentStat;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public class CustomRepo implements DocumentRepositoryCustom {
+public class AnalyticsRepoImpl implements AnalyticsRepo {
 
     @PersistenceContext
     private EntityManager em;
