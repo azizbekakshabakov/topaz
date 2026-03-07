@@ -12,11 +12,11 @@ public class DocumentAddDTO {
 
     String title;
     String text;
-    Long publishedTimestamp;
+//    Long publishedTimestamp;
     String url;
     String site;
-    String countryId;
-    String languageId;
-    List<String> categoryIds;
+    String country;
+    String language;
+    List<String> categories;
 
 }

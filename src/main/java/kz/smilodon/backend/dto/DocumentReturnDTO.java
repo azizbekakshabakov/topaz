@@ -8,7 +8,7 @@ import java.util.List;
 
 @Data
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class DocumentSavedDTO {
+public class DocumentReturnDTO {
 
     String title;
     String text;
