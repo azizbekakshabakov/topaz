@@ -44,7 +44,7 @@ class DistinctValuesServTest {
 
     @Test
     public void test() {
-        when(docRepo.getStream()).thenAnswer(_ -> DOC_MOCKS.stream());
+        when(docRepo.findAllBy()).thenAnswer(_ -> DOC_MOCKS.stream());
 
         Map<DocumentField, Set<String>> result = serv.getDistinctValues( List.of(DocumentField.TITLE, DocumentField.TEXT) );
 

@@ -21,7 +21,7 @@ public class DistinctValuesServ {
     public Map<DocumentField, Set<String>> getDistinctValues(List<DocumentField> neededFields) {
         Map<DocumentField, Set<String>> distinctValues = createDistinctValesMap(neededFields);
 
-        try (Stream<Document> stream = docRepo.getStream()) { // TODO take only columns specified in List<DocumentField> neededFields
+        try (Stream<Document> stream = docRepo.findAllBy()) { // TODO take only columns specified in List<DocumentField> neededFields
             stream.forEach(doc ->
                     putDocumentFieldsToMap( neededFields, doc, distinctValues ));
         }

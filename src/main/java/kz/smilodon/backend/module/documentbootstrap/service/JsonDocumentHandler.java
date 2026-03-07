@@ -18,6 +18,7 @@ import tools.jackson.databind.ObjectMapper;
 import java.nio.file.Path;
 import java.time.ZonedDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -113,7 +114,7 @@ public class JsonDocumentHandler {
                     if (translation == null) System.out.println(s);
                     return translation;
                 } )
-                .toList();
+                .collect(Collectors.toList());
     }
 
     private void saveDocumentInDB(Document documentEntity) {

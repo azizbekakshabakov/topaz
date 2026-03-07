@@ -4,6 +4,7 @@ import lombok.AccessLevel;
 import lombok.Data;
 import lombok.experimental.FieldDefaults;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 
 @Data
@@ -12,11 +13,11 @@ public class DocumentReturnDTO {
 
     String title;
     String text;
-    Long publishedTimestamp;
+    ZonedDateTime publishedTimestamp;
     String url;
     String site;
-    String countryId;
-    String languageId;
-    List<String> categoryIds;
+    String country;
+    String language;
+    List<String> categories;
 
 }
