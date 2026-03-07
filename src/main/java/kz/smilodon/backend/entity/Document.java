@@ -28,6 +28,6 @@ public class Document {
     String site; // get with regex
     String country;
     String language;
-    List<String> categoryIds;
+    List<String> categories;
 
 }

@@ -1,7 +1,7 @@
 package kz.smilodon.backend.module.documentbootstrap.service;
 
 import jakarta.transaction.Transactional;
-import kz.smilodon.backend.expt.InsufficientDocumentException;
+import kz.smilodon.backend.module.documentbootstrap.expt.InsufficientDocumentException;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.module.documentbootstrap.map.CategoryTranslations;
 import kz.smilodon.backend.repo.DocumentRepo;
@@ -94,7 +94,7 @@ public class JsonDocumentHandler {
 
         var categoriesNode = jsonNode.path("categories");
         var parsedCategories = parseCategories( categoriesNode );
-        documentEntity.setCategoryIds( parsedCategories );
+        documentEntity.setCategories( parsedCategories );
 
         return documentEntity;
     }
