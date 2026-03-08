@@ -2,10 +2,7 @@ package kz.smilodon.backend.repo;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Path;
-import jakarta.persistence.criteria.Root;
+import jakarta.persistence.criteria.*;
 import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.entity.DocumentStat;
@@ -35,8 +32,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         // fields for analytics
         Path<String> field1 = root.get( groupField1 );
         Path<String> field2 = root.get( groupField2 );
-//        Path<String> field1 = resolveField(root, groupField1);
-//        Path<String> field2 = resolveField(root, groupField2);
+        Expression<Integer> field = null;
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
@@ -62,6 +58,48 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         cq.orderBy(
                 cb.asc(field1),
                 cb.asc(field2)
+        );
+
+        return em.createQuery(cq).getResultList();
+    }
+
+    @Override
+    public List<DocumentStat> rangeAggregateBy(String groupField, String timeField, FilterDTO filter) {
+
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<DocumentStat> cq = cb.createQuery(DocumentStat.class);
+        Root<Document> root = cq.from(Document.class);
+
+        // fields for analytics
+        Path<String> field1 = root.get( groupField );
+//        Path<String> field2 = root.get( timeField );
+        Expression<String> timeExpr =
+                cb.function("date_trunc", String.class, cb.literal("month"), root.get("publishedTimestamp"));
+
+        // SELECT new DocumentStat(field1, field2, count(*))
+        cq.select(cb.construct(
+                DocumentStat.class,
+                timeExpr,
+                field1,
+                cb.count(root)
+        ));
+
+        // WHERE country <> 'Соединенные Штаты'
+//        cq.where(cb.notEqual(
+//                root.get("country"),
+//                "Соединенные Штаты"
+//        ));
+        cq.where(
+                FilterCriteriaBuilder.createPredicate(root, cb, filter)
+        );
+
+        // GROUP BY
+        cq.groupBy(field1, timeExpr);
+
+        // ORDER BY
+        cq.orderBy(
+                cb.asc(field1),
+                cb.asc(timeExpr)
         );
 
         return em.createQuery(cq).getResultList();

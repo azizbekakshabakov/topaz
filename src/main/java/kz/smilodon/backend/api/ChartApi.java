@@ -1,6 +1,7 @@
 package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.FilterDTO;
+import kz.smilodon.backend.dto.RangeFilterDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.serv.SeriesServ;
 import lombok.AccessLevel;
@@ -25,8 +26,18 @@ public class ChartApi {
             @RequestParam("entry_amount") Integer entryAmount,
             @RequestBody(required = false) FilterDTO filter
     ) {
-        log.info("Got a request");
+        log.info("Got a chart request; fields - {}, {}", firstField, secondField);
         return serv.getSeries(firstField, secondField, entryAmount, filter);
+    }
+
+    @PostMapping("/range-series")
+    public SeriesDTO getRangeSeries(
+            @RequestParam String field,
+            @RequestParam("entry_amount") Integer entryAmount,
+            @RequestBody(required = false) RangeFilterDTO filter
+    ) {
+        log.info("Got a range chart request; field - {}; range - {}", field, filter);
+        return serv.getRangeSeries(field, entryAmount, filter);
     }
 
 }
