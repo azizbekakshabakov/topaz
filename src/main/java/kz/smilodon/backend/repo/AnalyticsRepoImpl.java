@@ -6,8 +6,11 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
+import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.enume.DocumentField;
+import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -21,7 +24,8 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
     @Override
     public List<DocumentStat> aggregateBy(
             String groupField1,
-            String groupField2
+            String groupField2,
+            FilterDTO filter
     ) {
 
         CriteriaBuilder cb = em.getCriteriaBuilder();
@@ -47,6 +51,9 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
 //                root.get("country"),
 //                "Соединенные Штаты"
 //        ));
+        cq.where(
+                FilterCriteriaBuilder.createPredicate(root, cb, filter)
+        );
 
         // GROUP BY
         cq.groupBy(field1, field2);
@@ -58,21 +65,6 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         );
 
         return em.createQuery(cq).getResultList();
-    }
-
-    /**
-     * Whitelist allowed fields to prevent SQL injection
-     */
-    private Path<String> resolveField(Root<Document> root, String field) {
-        return switch (field) {
-            case "language" -> root.get("language");
-            case "country"  -> root.get("country");
-            case "site"     -> root.get("site");
-            case "age"      -> root.get("age");
-            default -> throw new IllegalArgumentException(
-                    "Unsupported field: " + field
-            );
-        };
     }
 
 }

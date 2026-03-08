@@ -1,5 +1,6 @@
 package kz.smilodon.backend.serv;
 
+import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.repo.AnalyticsRepo;
 import kz.smilodon.backend.entity.DocumentStat;
@@ -18,11 +19,10 @@ import java.util.List;
 public class SeriesServ {
 
     AnalyticsRepo repo;
-    DocumentRepo docRepo;
 
-    public SeriesDTO getSeries(String firstField, String secondField, int entryAmount) {
+    public SeriesDTO getSeries(String firstField, String secondField, int entryAmount, FilterDTO filter) {
 
-        List<DocumentStat> result = repo.aggregateBy( firstField, secondField );
+        List<DocumentStat> result = repo.aggregateBy( firstField, secondField, filter );
         return SeriesConverter.convert( result, firstField, secondField, entryAmount );
     }
 

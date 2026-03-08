@@ -7,9 +7,11 @@ import jakarta.persistence.criteria.Root;
 import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.enume.DocumentField;
+import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.ArrayList;
@@ -22,27 +24,13 @@ public class DocumentSpec implements Specification<Document> {
     FilterDTO filter;
 
     @Override
-    public Predicate toPredicate(Root<Document> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        if (filter == null) return cb.conjunction();
-        List<Predicate> predicates = new ArrayList<>();
-
-        String titleTextQuery = filter.getTitleText();
-        if (titleTextQuery != null && !titleTextQuery.isBlank()) {
-            predicates.add(getPredicateForFulltextSearch(root, cb, DocumentField.TITLE, titleTextQuery));
-            predicates.add(getPredicateForFulltextSearch(root, cb, DocumentField.TEXT, titleTextQuery));
-        }
-        return cb.or( predicates.toArray(new Predicate[0]) );
-    }
-
-    private static Predicate getPredicateForFulltextSearch(
-            Root<Document> root,
-            CriteriaBuilder cb,
-            DocumentField docField,
-            String fieldValue
+    public Predicate toPredicate(
+            @NonNull Root<Document> root,
+            @NonNull CriteriaQuery<?> query,
+            @NonNull CriteriaBuilder cb
     ) {
-        return cb.like(
-                cb.lower(root.get(docField.getTableColumnName())),
-                "%" + fieldValue.toLowerCase() + "%"
-        );
+        return FilterCriteriaBuilder.createPredicate( root, cb, filter );
     }
+
+
 }
