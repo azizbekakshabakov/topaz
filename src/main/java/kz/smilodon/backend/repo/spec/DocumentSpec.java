@@ -27,8 +27,10 @@ public class DocumentSpec implements Specification<Document> {
         List<Predicate> predicates = new ArrayList<>();
 
         String titleTextQuery = filter.getTitleText();
-        if (titleTextQuery != null && !titleTextQuery.isBlank())
-            predicates.add( getPredicateForFulltextSearch(root, cb, DocumentField.TEXT, titleTextQuery) );
+        if (titleTextQuery != null && !titleTextQuery.isBlank()) {
+            predicates.add(getPredicateForFulltextSearch(root, cb, DocumentField.TITLE, titleTextQuery));
+            predicates.add(getPredicateForFulltextSearch(root, cb, DocumentField.TEXT, titleTextQuery));
+        }
         return cb.or( predicates.toArray(new Predicate[0]) );
     }
 

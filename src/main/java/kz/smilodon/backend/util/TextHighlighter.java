@@ -15,9 +15,13 @@ public class TextHighlighter {
         query = query.toLowerCase();
         try {
             for (Document doc : docs) {
+                String title = doc.getTitle();
+                String highlightedTitle = highlightEveryOccurrence(query, title);
+                doc.setTitle( highlightedTitle );
+
                 String text = doc.getText();
-                String highlighted = highlightEveryOccurrence(query, text);
-                doc.setText( highlighted );
+                String highlightedText = highlightEveryOccurrence(query, text);
+                doc.setText( highlightedText );
             }
         } catch (Exception e) {
             log.error("failed to highlight; query - {}; docs - {}", query, docs, e);
