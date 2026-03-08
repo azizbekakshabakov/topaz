@@ -2,9 +2,9 @@ spring:
   application:
     name: backend
   datasource:
-    username: admin
-    password: admin
-    url: "jdbc:postgresql://localhost:5432/topaz_db"
+#    username: admin
+#    password: admin
+#    url: "jdbc:postgresql://localhost:5432/topaz_db"
   jpa:
     hibernate.ddl-auto: update
 
@@ -17,6 +17,9 @@ spring:
       enum:
         WRITE_ENUMS_USING_INDEX: true
         READ_ENUM_KEYS_USING_INDEX: true
+
+spring.jpa.defer-datasource-initialization: true
+spring.sql.init.mode: always
 
 app:
   batch-loader:

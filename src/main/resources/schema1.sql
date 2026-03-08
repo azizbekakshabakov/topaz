@@ -1,0 +1,7 @@
+-- CREATE INDEX idx_doc_text_lower ON DOCUMENT_T(LOWER(TEXT));
+
+-- CREATE INDEX idx_doc_title ON DOCUMENT_T(TEXT);
+
+-- CREATE ALIAS IF NOT EXISTS FT_INIT FOR "org.h2.fulltext.FullText.init";
+-- CALL FT_INIT();
+-- CALL FT_CREATE_INDEX('PUBLIC', 'DOCUMENT_T', 'TEXT');

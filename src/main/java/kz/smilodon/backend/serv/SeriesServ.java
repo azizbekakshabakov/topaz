@@ -3,6 +3,7 @@ package kz.smilodon.backend.serv;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.repo.AnalyticsRepo;
 import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.repo.DocumentRepo;
 import kz.smilodon.backend.util.SeriesConverter;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import java.util.List;
 public class SeriesServ {
 
     AnalyticsRepo repo;
+    DocumentRepo docRepo;
 
     public SeriesDTO getSeries(String firstField, String secondField, int entryAmount) {
 
