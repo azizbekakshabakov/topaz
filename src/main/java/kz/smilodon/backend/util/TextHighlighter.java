@@ -26,27 +26,32 @@ public class TextHighlighter {
 
     private static String highlightEveryOccurrence(String query, String text) {
         StringBuilder sb = new StringBuilder(text);
-        String lowercaseText = text.toLowerCase();
+        text = text.toLowerCase();
         int searchStartIdx = 0; // start searching from string start
         int foundIdx;
-        int offset = 0;
-        foundIdx = find(query, lowercaseText, searchStartIdx);
+        int offset = 0; // offset for tags
+        foundIdx = findOccurrence(query, text, searchStartIdx);
         while (foundIdx != -1) {
             int foundEndIdx = foundIdx + query.length();
-            highlightString(sb, foundIdx + offset, foundEndIdx + offset + START_TAG.length());
+            highlightString(
+                    sb,
+                    foundIdx + offset,
+                    foundEndIdx + offset + START_TAG.length()
+            );
             searchStartIdx = foundEndIdx;
-            foundIdx = find(query, lowercaseText, searchStartIdx);
+            foundIdx = findOccurrence(query, text, searchStartIdx);
 
-            offset += START_TAG.length() + END_TAG.length();
+            offset += getOffset();
         }
 
         return sb.toString();
     }
 
-    private static int find(String query, StringBuilder sb, int searchStartIdx) {
-        return sb.toString().toLowerCase().indexOf(query.toLowerCase(), searchStartIdx);
+    private static int getOffset() {
+        return START_TAG.length() + END_TAG.length();
     }
-    private static int find(String query, String text, int searchStartIdx) {
+
+    private static int findOccurrence(String query, String text, int searchStartIdx) {
         return text.indexOf(query, searchStartIdx);
     }
 
