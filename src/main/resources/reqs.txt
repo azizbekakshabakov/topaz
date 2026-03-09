@@ -3,3 +3,5 @@ curl localhost:8080/api/v1/document/get -H 'Content-Type: application/json' -X P
 curl "localhost:8080/api/v1/chart/series?first_field=country&second_field=language&entry_amount=10" -H 'Content-Type: application/json' -X POST -d '{"title_text":"donald trump"}'
 
 curl "localhost:8080/api/v1/chart/range-series?field=country&entry_amount=10" -H 'Content-Type: application/json' -X POST -d '{"title_text":"donald trump"}'
+
+curl "localhost:8080/api/v1/chart/flat-chart?field=country" -H 'Content-Type: application/json' -X POST -d '{"title_text":"donald trump"}'

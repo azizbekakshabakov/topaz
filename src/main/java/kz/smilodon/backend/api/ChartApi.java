@@ -1,6 +1,7 @@
 package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.FilterDTO;
+import kz.smilodon.backend.dto.FlatChartDTO;
 import kz.smilodon.backend.dto.RangeFilterDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.enume.DateDetail;
@@ -40,6 +41,15 @@ public class ChartApi {
     ) {
         log.info("Got a range chart request; field - {}; range - {}", field, filter);
         return serv.getRangeSeries(field, entryAmount, dateDetail, filter);
+    }
+
+    @PostMapping("/flat-chart")
+    public FlatChartDTO getFlatChart(
+            @RequestParam String field,
+            @RequestBody(required = false) FilterDTO filter
+    ) {
+        log.info("Got a flat chart request; field - {}; filter - {}", field, filter);
+        return serv.getFlatChart(field, filter);
     }
 
 }

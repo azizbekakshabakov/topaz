@@ -38,12 +38,12 @@ public class DocumentApi {
         return serv.get( page, size, filter );
     }
 
-    @GetMapping
+    @GetMapping("/count")
     public Long getCount() {
         return serv.getCount()/* * 10 + (long) (Math.random()*10 % 10)*/;
     }
 
-    @GetMapping("/filter")
+    @GetMapping("/count-filter")
     public Long getCountFilter(@RequestParam String filter) {
         return serv.getCountFilter( filter );
     }

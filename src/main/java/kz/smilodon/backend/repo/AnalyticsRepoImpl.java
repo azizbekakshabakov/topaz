@@ -4,11 +4,11 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.*;
 import kz.smilodon.backend.dto.FilterDTO;
+import kz.smilodon.backend.dto.FlatChartNodeDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.entity.DocumentStat;
 import kz.smilodon.backend.entity.RangeDocumentStat;
 import kz.smilodon.backend.enume.DateDetail;
-import kz.smilodon.backend.enume.DocumentField;
 import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
 import org.springframework.stereotype.Repository;
 
@@ -103,6 +103,40 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
                 cb.asc(field1),
                 cb.asc(timeExpr)
         );
+
+        return em.createQuery(cq).getResultList();
+    }
+
+    @Override
+    public List<FlatChartNodeDTO> getGroupStats(String field, FilterDTO filter) {
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<FlatChartNodeDTO> cq = cb.createQuery(FlatChartNodeDTO.class);
+        Root<Document> root = cq.from(Document.class);
+
+        // fields for analytics
+        Path<String> fieldPath = root.get( field );
+
+        // SELECT new DocumentStat(field1, field2, count(*))
+        cq.select(cb.construct(
+                FlatChartNodeDTO.class,
+                fieldPath,
+                cb.count(root)
+        ));
+
+        // WHERE country <> 'Соединенные Штаты'
+//        cq.where(cb.notEqual(
+//                root.get("country"),
+//                "Соединенные Штаты"
+//        ));
+        cq.where(
+                FilterCriteriaBuilder.createPredicate(root, cb, filter)
+        );
+
+        // GROUP BY
+        cq.groupBy(fieldPath);
+
+        // ORDER BY
+        cq.orderBy(cb.asc(fieldPath));
 
         return em.createQuery(cq).getResultList();
     }
