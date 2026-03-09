@@ -3,6 +3,7 @@ package kz.smilodon.backend.api;
 import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.dto.RangeFilterDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
+import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.serv.SeriesServ;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
@@ -34,10 +35,11 @@ public class ChartApi {
     public SeriesDTO getRangeSeries(
             @RequestParam String field,
             @RequestParam("entry_amount") Integer entryAmount,
+            @RequestParam("date_detail") DateDetail dateDetail,
             @RequestBody(required = false) RangeFilterDTO filter
     ) {
         log.info("Got a range chart request; field - {}; range - {}", field, filter);
-        return serv.getRangeSeries(field, entryAmount, filter);
+        return serv.getRangeSeries(field, entryAmount, dateDetail, filter);
     }
 
 }

@@ -1,15 +1,19 @@
-package kz.smilodon.backend.util;
+package kz.smilodon.backend.serv.series;
 
 import kz.smilodon.backend.dto.NodeDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.entity.DocumentStat;
 import kz.smilodon.backend.entity.RangeDocumentStat;
 import org.jspecify.annotations.NonNull;
+import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Function;
 
+//TODO try generic+AbstractConverter or generic+StatInterface
+@Service
 public class SeriesConverter {
 
     private static final int ELEMENTS_IN_ONE_BAR = 7;
@@ -28,10 +32,10 @@ public class SeriesConverter {
                 .toList();
     }
 
-    private static List<ZonedDateTime> sortDateFieldByTotalCount(
+    private static List<LocalDate> sortDateFieldByTotalCount(
             List<RangeDocumentStat> stats
     ) {
-        Set<ZonedDateTime> dates = new LinkedHashSet<>();
+        Set<LocalDate> dates = new LinkedHashSet<>();
         for (var stat : stats) dates.add( stat.getDate() );
 
         return dates.stream()
@@ -58,7 +62,7 @@ public class SeriesConverter {
 //        );
 //    }
 
-    public static SeriesDTO convert(
+    public SeriesDTO convert(
             List<DocumentStat> stats,
             String fieldName,
             String seriesFieldName,

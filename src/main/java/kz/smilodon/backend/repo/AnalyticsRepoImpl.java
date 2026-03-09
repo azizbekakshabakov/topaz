@@ -7,6 +7,7 @@ import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.entity.DocumentStat;
 import kz.smilodon.backend.entity.RangeDocumentStat;
+import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.enume.DocumentField;
 import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
 import org.springframework.stereotype.Repository;
@@ -65,7 +66,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
     }
 
     @Override
-    public List<RangeDocumentStat> rangeAggregateBy(String groupField, String timeField, FilterDTO filter) {
+    public List<RangeDocumentStat> rangeAggregateBy(String groupField, String timeField, DateDetail dateDetail, FilterDTO filter) {
 
         CriteriaBuilder cb = em.getCriteriaBuilder();
         CriteriaQuery<RangeDocumentStat> cq = cb.createQuery(RangeDocumentStat.class);
@@ -75,7 +76,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         Path<String> field1 = root.get( groupField );
 //        Path<String> field2 = root.get( timeField );
         Expression<String> timeExpr =
-                cb.function("date_trunc", String.class, cb.literal("month"), root.get("publishedTimestamp"));
+                cb.function("date_trunc", String.class, cb.literal( dateDetail.getJpaName() ), root.get("publishedTimestamp"));
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(

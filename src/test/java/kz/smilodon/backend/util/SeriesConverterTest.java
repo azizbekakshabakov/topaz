@@ -1,6 +1,7 @@
 package kz.smilodon.backend.util;
 
 import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.serv.series.SeriesConverter;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -8,6 +9,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SeriesConverterTest {
+
+    static final SeriesConverter SERIES_CONVERTER = new SeriesConverter();
 
     @Test
     void convert() {
@@ -18,7 +21,7 @@ class SeriesConverterTest {
                 new DocumentStat("английский", "Канада", 4L)
         );
 
-        var result = SeriesConverter.convert(stats, "language", "country", 10);
+        var result = SERIES_CONVERTER.convert(stats, "language", "country", 10);
 
         assertNotNull( result );
     }

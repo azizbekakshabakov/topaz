@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
 import java.time.ZonedDateTime;
 
 @Getter
@@ -12,8 +13,14 @@ import java.time.ZonedDateTime;
 @RequiredArgsConstructor
 public class RangeDocumentStat {
 
-    ZonedDateTime date;
+    LocalDate date;
     String field;
     Long count;
+
+    public RangeDocumentStat(ZonedDateTime date, String field, Long count) {
+        this.date = date.toLocalDate();
+        this.field = field;
+        this.count = count;
+    }
 
 }
