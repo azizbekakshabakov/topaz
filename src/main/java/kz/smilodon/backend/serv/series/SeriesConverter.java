@@ -16,7 +16,7 @@ import java.util.function.Function;
 @Service
 public class SeriesConverter {
 
-    private static final int ELEMENTS_IN_ONE_BAR = 7;
+    private static final int ELEMENTS_IN_ONE_BAR = 6;
 
     private static List<String> sortFieldByTotalCount(
             List<DocumentStat> stats,

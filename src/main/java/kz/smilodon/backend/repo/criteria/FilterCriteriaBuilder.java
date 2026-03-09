@@ -30,6 +30,8 @@ public class FilterCriteriaBuilder {
             predicates.add(getPredicateForFulltextSearch(root, cb, DocumentField.TEXT, titleTextQuery));
         }
 
+        if (predicates.isEmpty()) return cb.conjunction();
+
         return cb.or( predicates.toArray(new Predicate[0]) );
     }
 

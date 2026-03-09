@@ -13,8 +13,8 @@ public class PageCreator {
         final int queryPage;
         final int queryPageSize;
 
-        if (page == null || page <= 0) queryPage = DEFAULT_PAGE;
-        else queryPage = page - 1;
+        if (page == null || page < 0) queryPage = DEFAULT_PAGE;
+        else queryPage = page;
 
         if (size == null) queryPageSize = DEFAULT_PAGE_SIZE;
         else if (size > MAX_PAGE_SIZE) queryPageSize = MAX_PAGE_SIZE;
