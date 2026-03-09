@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -13,7 +14,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class SeriesDTO {
     String field;
-    Set<String> fieldValues;
+    Collection<String> fieldValues;
     String seriesField;
     List<NodeDTO> nodes;
 }

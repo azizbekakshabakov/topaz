@@ -3,76 +3,120 @@ package kz.smilodon.backend.util;
 import kz.smilodon.backend.dto.NodeDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
 import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.entity.RangeDocumentStat;
+import org.jspecify.annotations.NonNull;
 
+import java.time.ZonedDateTime;
 import java.util.*;
-import java.util.stream.Collectors;
+import java.util.function.Function;
 
 public class SeriesConverter {
 
     private static final int ELEMENTS_IN_ONE_BAR = 7;
 
-    private static LinkedHashSet<String> sortFirstFieldByTotalCount(List<DocumentStat> stats) {
+    private static List<String> sortFieldByTotalCount(
+            List<DocumentStat> stats,
+            Function<DocumentStat, String> statFieldGetter
+    ) {
         Map<String, Long> map = new HashMap<>();
 
-        for (var stat : stats) map.merge( stat.getFieldOne(), stat.getCount(), Long::sum );
+        for (var stat : stats) map.merge( statFieldGetter.apply(stat), stat.getCount(), Long::sum );
 
         return map.entrySet().stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .map(Map.Entry::getKey)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
+                .toList();
     }
 
-    private static LinkedHashSet<String> sortSecondFieldByTotalCount(List<DocumentStat> stats) {
-        Map<String, Long> map = new HashMap<>();
+    private static List<ZonedDateTime> sortDateFieldByTotalCount(
+            List<RangeDocumentStat> stats
+    ) {
+        Set<ZonedDateTime> dates = new LinkedHashSet<>();
+        for (var stat : stats) dates.add( stat.getDate() );
 
-        for (var stat : stats) map.merge( stat.getFieldTwo(), stat.getCount(), Long::sum );
-
-        return map.entrySet().stream()
-                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toCollection(LinkedHashSet::new));
+        return dates.stream()
+//                .sorted(dates.spliterator().getComparator())
+                .toList();
     }
 
-    public static SeriesDTO convert(List<DocumentStat> stats, String fieldName, String seriesFieldName, int entryAmount) {
-        var sortedFieldOneDistinctValues = sortFirstFieldByTotalCount( stats ).stream()
+//    public static SeriesDTO convertToTwoFieldSeries(List<DocumentStat> stats, String fieldName, String seriesFieldName, int entryAmount) {
+//        return convert(
+//                stats,
+//                fieldName,
+//                seriesFieldName,
+//                entryAmount,
+//                objects -> sortFieldByTotalCount(objects, DocumentStat::getFieldOne)
+//        );
+//    }
+//    public static SeriesDTO convertToRangeSeries(List<DocumentStat> stats, String fieldName, String seriesFieldName, int entryAmount) {
+//        return convert(
+//                stats,
+//                fieldName,
+//                seriesFieldName,
+//                entryAmount,
+//                SeriesConverter::sortDateFieldByTotalCount
+//        );
+//    }
+
+    public static SeriesDTO convert(
+            List<DocumentStat> stats,
+            String fieldName,
+            String seriesFieldName,
+            Integer entryAmount//,
+//            Function<List<RangeDocumentStat>, List<String>> fieldOneSorter
+    ) {
+        var sortedFieldOneDistinctValues = sortFieldByTotalCount( stats, DocumentStat::getFieldOne);
+        if (entryAmount != null) sortedFieldOneDistinctValues = sortedFieldOneDistinctValues.stream()
                 .limit( entryAmount )
-                .collect(Collectors.toCollection( LinkedHashSet::new ));
-        var fieldTwoDistinctValues = sortSecondFieldByTotalCount(stats);
+                .toList();
+        var fieldTwoDistinctValues = sortFieldByTotalCount(stats, DocumentStat::getFieldTwo);
 
-        var fullMap = new LinkedHashMap<String, Map<String, Long>>();
-        for (String firstField : sortedFieldOneDistinctValues) fullMap.put( firstField, new HashMap<>() );
-
-        for (var stat : stats) {
-            var firstField_to_secondField_map = fullMap.get( stat.getFieldOne() );
-            if (firstField_to_secondField_map != null)
-                firstField_to_secondField_map.put(stat.getFieldTwo(), stat.getCount());
-        }
-
+        var statsMap = createStatsMap(stats, sortedFieldOneDistinctValues);
 
         List<NodeDTO> nodes = new ArrayList<>();
-        for (String fieldTwoValue : fieldTwoDistinctValues.stream().limit(ELEMENTS_IN_ONE_BAR).collect(Collectors.toCollection(LinkedHashSet::new))) {
-            List<Long> seriesCounts = new ArrayList<>();
-            for (String fieldOneValue : sortedFieldOneDistinctValues) {
-                Long count = fullMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
-                seriesCounts.add( count );
-            }
-            if ( seriesCounts.stream().anyMatch(aSeriesValue -> aSeriesValue > 0) ) // skip a node with all 0 values in its series
-                nodes.add( new NodeDTO(fieldTwoValue, seriesCounts) );
-        }
+        fillNodes(fieldTwoDistinctValues, sortedFieldOneDistinctValues, statsMap, nodes);
 
+        addOthersNode(sortedFieldOneDistinctValues, fieldTwoDistinctValues, statsMap, nodes);
+
+        return new SeriesDTO(fieldName, sortedFieldOneDistinctValues, seriesFieldName, nodes);
+    }
+
+    private static void addOthersNode(List<String> sortedFieldOneDistinctValues, List<String> fieldTwoDistinctValues, LinkedHashMap<String, Map<String, Long>> statsMap, List<NodeDTO> nodes) {
         List<Long> seriesCounts = new ArrayList<>();
         for (String fieldOneValue : sortedFieldOneDistinctValues) {
             long otherSecondFieldValuesSum = 0L;
-            for (String fieldTwoValue : fieldTwoDistinctValues.stream().skip(ELEMENTS_IN_ONE_BAR).collect(Collectors.toCollection(LinkedHashSet::new))) {
-                long count = fullMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
+            for (String fieldTwoValue : fieldTwoDistinctValues.stream().skip(ELEMENTS_IN_ONE_BAR).toList()) {
+                long count = statsMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
                 otherSecondFieldValuesSum += count;
             }
             seriesCounts.add( otherSecondFieldValuesSum );
         }
         if ( seriesCounts.stream().anyMatch(aSeriesValue -> aSeriesValue > 0) ) // skip a node with all 0 values in its series
             nodes.add( new NodeDTO("Остальные", seriesCounts) );
+    }
 
-        return new SeriesDTO(fieldName, sortedFieldOneDistinctValues, seriesFieldName, nodes);
+    private static void fillNodes(List<String> fieldTwoDistinctValues, List<String> sortedFieldOneDistinctValues, LinkedHashMap<String, Map<String, Long>> statsMap, List<NodeDTO> nodes) {
+        for (String fieldTwoValue : fieldTwoDistinctValues.stream().limit(ELEMENTS_IN_ONE_BAR).toList()) {
+            List<Long> seriesCounts = new ArrayList<>();
+            for (String fieldOneValue : sortedFieldOneDistinctValues) {
+                Long count = statsMap.get( fieldOneValue ).getOrDefault( fieldTwoValue, 0L );
+                seriesCounts.add( count );
+            }
+            if ( seriesCounts.stream().anyMatch(aSeriesValue -> aSeriesValue > 0) ) // skip a node with all 0 values in its series
+                nodes.add( new NodeDTO(fieldTwoValue, seriesCounts) );
+        }
+    }
+
+    private static @NonNull LinkedHashMap< String, Map<String, Long> > createStatsMap(List<DocumentStat> stats, List<String> sortedFieldOneDistinctValues) {
+        var statsMap = new LinkedHashMap< String, Map<String, Long> >();
+        for (String firstField : sortedFieldOneDistinctValues) statsMap.put( firstField, new HashMap<>() );
+
+        for (var stat : stats) {
+            var secondFieldMap = statsMap.get( stat.getFieldOne() );
+            if (secondFieldMap != null)
+                secondFieldMap.put(stat.getFieldTwo(), stat.getCount());
+        }
+        return statsMap;
     }
 
 }

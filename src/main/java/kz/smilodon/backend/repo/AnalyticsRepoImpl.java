@@ -6,6 +6,7 @@ import jakarta.persistence.criteria.*;
 import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
 import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.entity.RangeDocumentStat;
 import kz.smilodon.backend.enume.DocumentField;
 import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
 import org.springframework.stereotype.Repository;
@@ -64,10 +65,10 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
     }
 
     @Override
-    public List<DocumentStat> rangeAggregateBy(String groupField, String timeField, FilterDTO filter) {
+    public List<RangeDocumentStat> rangeAggregateBy(String groupField, String timeField, FilterDTO filter) {
 
         CriteriaBuilder cb = em.getCriteriaBuilder();
-        CriteriaQuery<DocumentStat> cq = cb.createQuery(DocumentStat.class);
+        CriteriaQuery<RangeDocumentStat> cq = cb.createQuery(RangeDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
         // fields for analytics
@@ -78,7 +79,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
-                DocumentStat.class,
+                RangeDocumentStat.class,
                 timeExpr,
                 field1,
                 cb.count(root)
