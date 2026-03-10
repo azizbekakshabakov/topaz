@@ -4,9 +4,9 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.criteria.*;
 import kz.smilodon.backend.dto.FilterDTO;
-import kz.smilodon.backend.dto.FlatChartNodeDTO;
+import kz.smilodon.backend.entity.SingleFieldDocumentStat;
 import kz.smilodon.backend.entity.Document;
-import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.entity.TwoFieldDocumentStat;
 import kz.smilodon.backend.entity.RangeDocumentStat;
 import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.repo.criteria.FilterCriteriaBuilder;
@@ -21,14 +21,14 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
     private EntityManager em;
 
     @Override
-    public List<DocumentStat> aggregateBy(
+    public List<TwoFieldDocumentStat> aggregateBy(
             String groupField1,
             String groupField2,
             FilterDTO filter
     ) {
 
         CriteriaBuilder cb = em.getCriteriaBuilder();
-        CriteriaQuery<DocumentStat> cq = cb.createQuery(DocumentStat.class);
+        CriteriaQuery<TwoFieldDocumentStat> cq = cb.createQuery(TwoFieldDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
         // fields for analytics
@@ -38,7 +38,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
-                DocumentStat.class,
+                TwoFieldDocumentStat.class,
                 field1,
                 field2,
                 cb.count(root)
@@ -108,9 +108,9 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
     }
 
     @Override
-    public List<FlatChartNodeDTO> getGroupStats(String field, FilterDTO filter) {
+    public List<SingleFieldDocumentStat> getGroupStats(String field, FilterDTO filter) {
         CriteriaBuilder cb = em.getCriteriaBuilder();
-        CriteriaQuery<FlatChartNodeDTO> cq = cb.createQuery(FlatChartNodeDTO.class);
+        CriteriaQuery<SingleFieldDocumentStat> cq = cb.createQuery(SingleFieldDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
         // fields for analytics
@@ -118,7 +118,7 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
 
         // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
-                FlatChartNodeDTO.class,
+                SingleFieldDocumentStat.class,
                 fieldPath,
                 cb.count(root)
         ));

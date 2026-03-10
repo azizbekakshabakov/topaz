@@ -2,9 +2,10 @@ package kz.smilodon.backend.serv;
 
 import kz.smilodon.backend.dto.*;
 import kz.smilodon.backend.entity.RangeDocumentStat;
+import kz.smilodon.backend.entity.SingleFieldDocumentStat;
 import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.repo.AnalyticsRepo;
-import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.entity.TwoFieldDocumentStat;
 import kz.smilodon.backend.serv.flatchart.FlatChatProcessor;
 import kz.smilodon.backend.serv.series.DateSeriesConverter;
 import kz.smilodon.backend.serv.series.SeriesConverter;
@@ -26,7 +27,7 @@ public class SeriesServ {
     FlatChatProcessor flatChatProcessor;
 
     public SeriesDTO getSeries(String firstField, String secondField, int entryAmount, FilterDTO filter) {
-        List<DocumentStat> result = repo.aggregateBy( firstField, secondField, filter );
+        List<TwoFieldDocumentStat> result = repo.aggregateBy( firstField, secondField, filter );
         return seriesConverter.convert( result, firstField, secondField, entryAmount );
     }
 
@@ -36,7 +37,7 @@ public class SeriesServ {
     }
 
     public FlatChartDTO getFlatChart(String field, FilterDTO filter) {
-        List<FlatChartNodeDTO> result = repo.getGroupStats(field, filter);
+        List<SingleFieldDocumentStat> result = repo.getGroupStats(field, filter);
         return new FlatChartDTO(field, flatChatProcessor.summarize(result));
     }
 }

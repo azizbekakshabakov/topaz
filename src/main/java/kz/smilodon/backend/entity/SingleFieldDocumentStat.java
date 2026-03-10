@@ -1,4 +1,4 @@
-package kz.smilodon.backend.dto;
+package kz.smilodon.backend.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -6,13 +6,13 @@ import org.jspecify.annotations.NonNull;
 
 @Data
 @AllArgsConstructor
-public class FlatChartNodeDTO implements Comparable<FlatChartNodeDTO> {
+public class SingleFieldDocumentStat implements Comparable<SingleFieldDocumentStat> {
 
-    private String field;
+    private String value;
     private Long count;
 
     @Override
-    public int compareTo(@NonNull FlatChartNodeDTO other) {
+    public int compareTo(@NonNull SingleFieldDocumentStat other) {
         return Long.compare(this.count, other.count);
     }
 }

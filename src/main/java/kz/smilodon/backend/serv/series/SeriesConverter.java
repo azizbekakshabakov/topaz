@@ -2,13 +2,12 @@ package kz.smilodon.backend.serv.series;
 
 import kz.smilodon.backend.dto.NodeDTO;
 import kz.smilodon.backend.dto.SeriesDTO;
-import kz.smilodon.backend.entity.DocumentStat;
+import kz.smilodon.backend.entity.TwoFieldDocumentStat;
 import kz.smilodon.backend.entity.RangeDocumentStat;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Function;
 
@@ -19,8 +18,8 @@ public class SeriesConverter {
     private static final int ELEMENTS_IN_ONE_BAR = 6;
 
     private static List<String> sortFieldByTotalCount(
-            List<DocumentStat> stats,
-            Function<DocumentStat, String> statFieldGetter
+            List<TwoFieldDocumentStat> stats,
+            Function<TwoFieldDocumentStat, String> statFieldGetter
     ) {
         Map<String, Long> map = new HashMap<>();
 
@@ -63,17 +62,17 @@ public class SeriesConverter {
 //    }
 
     public SeriesDTO convert(
-            List<DocumentStat> stats,
+            List<TwoFieldDocumentStat> stats,
             String fieldName,
             String seriesFieldName,
             Integer entryAmount//,
 //            Function<List<RangeDocumentStat>, List<String>> fieldOneSorter
     ) {
-        var sortedFieldOneDistinctValues = sortFieldByTotalCount( stats, DocumentStat::getFieldOne);
+        var sortedFieldOneDistinctValues = sortFieldByTotalCount( stats, TwoFieldDocumentStat::getFieldOne);
         if (entryAmount != null) sortedFieldOneDistinctValues = sortedFieldOneDistinctValues.stream()
                 .limit( entryAmount )
                 .toList();
-        var fieldTwoDistinctValues = sortFieldByTotalCount(stats, DocumentStat::getFieldTwo);
+        var fieldTwoDistinctValues = sortFieldByTotalCount(stats, TwoFieldDocumentStat::getFieldTwo);
 
         var statsMap = createStatsMap(stats, sortedFieldOneDistinctValues);
 
@@ -111,7 +110,7 @@ public class SeriesConverter {
         }
     }
 
-    private static @NonNull LinkedHashMap< String, Map<String, Long> > createStatsMap(List<DocumentStat> stats, List<String> sortedFieldOneDistinctValues) {
+    private static @NonNull LinkedHashMap< String, Map<String, Long> > createStatsMap(List<TwoFieldDocumentStat> stats, List<String> sortedFieldOneDistinctValues) {
         var statsMap = new LinkedHashMap< String, Map<String, Long> >();
         for (String firstField : sortedFieldOneDistinctValues) statsMap.put( firstField, new HashMap<>() );
 

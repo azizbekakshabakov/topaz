@@ -18,10 +18,7 @@ spring:
         WRITE_ENUMS_USING_INDEX: true
         READ_ENUM_KEYS_USING_INDEX: true
 
-spring.jpa.defer-datasource-initialization: true
-spring.sql.init.mode: always
-
 app:
   batch-loader:
     load-batches: ${LOAD_BATCHES:true}
-    path: ${BATCHES_PATH:/home/aziz/Work/my_projects/topaz/full_data}
+    path: ${BATCHES_PATH:/home/aziz/Work/projects/mine/for_guys/data}

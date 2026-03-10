@@ -1,6 +1,6 @@
 package kz.smilodon.backend.serv.flatchart;
 
-import kz.smilodon.backend.dto.FlatChartNodeDTO;
+import kz.smilodon.backend.entity.SingleFieldDocumentStat;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
@@ -12,7 +12,7 @@ public class FlatChatProcessor {
 
     private static final long SLICES_AMOUNT = 7L;
 
-    public List<FlatChartNodeDTO> summarize(List<FlatChartNodeDTO> result) {
+    public List<SingleFieldDocumentStat> summarize(List<SingleFieldDocumentStat> result) {
         var sorted = result.stream()
                 .sorted(Comparator.reverseOrder())
                 .toList();
@@ -23,9 +23,9 @@ public class FlatChatProcessor {
                 .skip(SLICES_AMOUNT)
                 .toList();
         Long totalOthersCount = otherSlices.stream()
-                .mapToLong(FlatChartNodeDTO::getCount)
+                .mapToLong(SingleFieldDocumentStat::getCount)
                 .sum();
-        var othersSlice = new FlatChartNodeDTO("Остальные", totalOthersCount);
+        var othersSlice = new SingleFieldDocumentStat("Остальные", totalOthersCount);
         mainSlices.add(othersSlice);
 
         return mainSlices;

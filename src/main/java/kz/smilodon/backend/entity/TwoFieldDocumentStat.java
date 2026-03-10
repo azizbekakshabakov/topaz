@@ -8,7 +8,7 @@ import lombok.experimental.FieldDefaults;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class DocumentStat {
+public class TwoFieldDocumentStat {
 
     String fieldOne;
     String fieldTwo;
