@@ -7,13 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class FlatChartDTO {
+public class FlatChartSeriesDTO {
 
     private String field;
     private List<String> values;
     private List<Long> counts;
 
-    public FlatChartDTO(String field, List<SingleFieldDocumentStat> stats) {
+    public FlatChartSeriesDTO(String field, List<SingleFieldDocumentStat> stats) {
         this.field = field;
 
         this.values = new ArrayList<>();

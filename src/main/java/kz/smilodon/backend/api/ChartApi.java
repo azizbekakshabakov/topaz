@@ -1,9 +1,6 @@
 package kz.smilodon.backend.api;
 
-import kz.smilodon.backend.dto.FilterDTO;
-import kz.smilodon.backend.dto.FlatChartDTO;
-import kz.smilodon.backend.dto.RangeFilterDTO;
-import kz.smilodon.backend.dto.SeriesDTO;
+import kz.smilodon.backend.dto.*;
 import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.serv.SeriesServ;
 import lombok.AccessLevel;
@@ -43,13 +40,22 @@ public class ChartApi {
         return serv.getRangeSeries(field, entryAmount, dateDetail, filter);
     }
 
-    @PostMapping("/flat-chart")
-    public FlatChartDTO getFlatChart(
+    @PostMapping("/flat-chart-series")
+    public FlatChartSeriesDTO getFlatChartSeries(
             @RequestParam String field,
             @RequestBody(required = false) FilterDTO filter
     ) {
-        log.info("Got a flat chart request; field - {}; filter - {}", field, filter);
-        return serv.getFlatChart(field, filter);
+        log.info("Got a flat chart series request; field - {}; filter - {}", field, filter);
+        return serv.getFlatChartSeries(field, filter);
+    }
+
+    @PostMapping("/flat-chart-nodes")
+    public FlatChartNodesDTO getFlatChart(
+            @RequestParam String field,
+            @RequestBody(required = false) FilterDTO filter
+    ) {
+        log.info("Got a flat chart nodes request; field - {}; filter - {}", field, filter);
+        return serv.getFlatChartNodes(field, filter);
     }
 
 }

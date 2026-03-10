@@ -6,7 +6,7 @@ import kz.smilodon.backend.entity.SingleFieldDocumentStat;
 import kz.smilodon.backend.enume.DateDetail;
 import kz.smilodon.backend.repo.AnalyticsRepo;
 import kz.smilodon.backend.entity.TwoFieldDocumentStat;
-import kz.smilodon.backend.serv.flatchart.FlatChatProcessor;
+import kz.smilodon.backend.serv.flatchart.FlatChartProcessor;
 import kz.smilodon.backend.serv.series.DateSeriesConverter;
 import kz.smilodon.backend.serv.series.SeriesConverter;
 import lombok.AccessLevel;
@@ -24,7 +24,7 @@ public class SeriesServ {
     AnalyticsRepo repo;
     SeriesConverter seriesConverter;
     DateSeriesConverter dateSeriesConverter;
-    FlatChatProcessor flatChatProcessor;
+    FlatChartProcessor flatChartProcessor;
 
     public SeriesDTO getSeries(String firstField, String secondField, int entryAmount, FilterDTO filter) {
         List<TwoFieldDocumentStat> result = repo.aggregateBy( firstField, secondField, filter );
@@ -36,8 +36,14 @@ public class SeriesServ {
         return dateSeriesConverter.convert( result, field, "time", null );
     }
 
-    public FlatChartDTO getFlatChart(String field, FilterDTO filter) {
+    public FlatChartSeriesDTO getFlatChartSeries(String field, FilterDTO filter) {
         List<SingleFieldDocumentStat> result = repo.getGroupStats(field, filter);
-        return new FlatChartDTO(field, flatChatProcessor.summarize(result));
+        return new FlatChartSeriesDTO(field, flatChartProcessor.summarize(result));
     }
+
+    public FlatChartNodesDTO getFlatChartNodes(String field, FilterDTO filter) {
+        List<SingleFieldDocumentStat> result = repo.getGroupStats(field, filter);
+        return new FlatChartNodesDTO(field, flatChartProcessor.summarize(result));
+    }
+
 }

@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-public class FlatChatProcessor {
+public class FlatChartProcessor {
 
     private static final long SLICES_AMOUNT = 7L;
 
