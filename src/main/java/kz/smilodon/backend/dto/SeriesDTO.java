@@ -14,7 +14,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class SeriesDTO {
     String field;
-    Collection<String> fieldValues;
+    List<String> fieldValues;
     String seriesField;
     List<NodeDTO> nodes;
 }

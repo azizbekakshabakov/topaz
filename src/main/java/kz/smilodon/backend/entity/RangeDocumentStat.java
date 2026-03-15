@@ -11,7 +11,7 @@ import java.time.ZonedDateTime;
 @Getter
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
-public class RangeDocumentStat {
+public class RangeDocumentStat implements Comparable<RangeDocumentStat> {
 
     LocalDate date;
     String field;
@@ -23,4 +23,8 @@ public class RangeDocumentStat {
         this.count = count;
     }
 
+    @Override
+    public int compareTo(RangeDocumentStat that) {
+        return this.date.compareTo( that.date );
+    }
 }

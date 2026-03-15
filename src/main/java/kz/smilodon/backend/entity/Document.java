@@ -23,7 +23,7 @@ public class Document {
     @Column(columnDefinition = "TEXT")
     String text;
     ZonedDateTime publishedTimestamp;
-    @Column(columnDefinition = "TEXT", unique = true)
+    @Column(columnDefinition = "TEXT"/*, unique = true*/)
     String url;
     String site; // get with regex
     String country;

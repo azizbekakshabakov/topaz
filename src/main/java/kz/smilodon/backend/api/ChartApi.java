@@ -2,7 +2,7 @@ package kz.smilodon.backend.api;
 
 import kz.smilodon.backend.dto.*;
 import kz.smilodon.backend.enume.DateDetail;
-import kz.smilodon.backend.serv.SeriesServ;
+import kz.smilodon.backend.serv.ChartServ;
 import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class ChartApi {
 
-    SeriesServ serv;
+    ChartServ serv;
 
     @PostMapping("/series")
     public SeriesDTO getSeries(

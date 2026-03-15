@@ -4,6 +4,7 @@ import kz.smilodon.backend.dto.*;
 import kz.smilodon.backend.entity.RangeDocumentStat;
 import kz.smilodon.backend.entity.SingleFieldDocumentStat;
 import kz.smilodon.backend.enume.DateDetail;
+import kz.smilodon.backend.module.forecast.Forecaster;
 import kz.smilodon.backend.repo.AnalyticsRepo;
 import kz.smilodon.backend.entity.TwoFieldDocumentStat;
 import kz.smilodon.backend.serv.flatchart.FlatChartProcessor;
@@ -15,16 +16,18 @@ import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor
 @Service
-public class SeriesServ {
+public class ChartServ {
 
     AnalyticsRepo repo;
     SeriesConverter seriesConverter;
     DateSeriesConverter dateSeriesConverter;
     FlatChartProcessor flatChartProcessor;
+    ForecastServ forecastServ;
 
     public SeriesDTO getSeries(String firstField, String secondField, int entryAmount, FilterDTO filter) {
         List<TwoFieldDocumentStat> result = repo.aggregateBy( firstField, secondField, filter );
@@ -32,8 +35,10 @@ public class SeriesServ {
     }
 
     public SeriesDTO getRangeSeries(String field, Integer entryAmount, DateDetail dateDetail, Boolean includeOthers, RangeFilterDTO filter) {
-        List<RangeDocumentStat> result = repo.rangeAggregateBy( field, null, dateDetail, filter );
-        return dateSeriesConverter.convert( result, field, "time", null, includeOthers );
+        List<RangeDocumentStat> stats = repo.rangeAggregateBy( field, null, dateDetail, filter );
+        SeriesDTO series = dateSeriesConverter.convert( stats, field, "time", null, includeOthers );
+        forecastServ.addForecast( series );
+        return series;
     }
 
     public FlatChartSeriesDTO getFlatChartSeries(String field, FilterDTO filter, int entryAmount, Boolean includeOthers) {

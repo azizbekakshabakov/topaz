@@ -34,6 +34,7 @@ public class DateSeriesConverter {
                 .toList();
     }
 
+    // TODO GET RID OF UNNECESSARY SORTING
     private static List<String> sortDateFieldByTotalCount(
             List<RangeDocumentStat> stats
     ) {
