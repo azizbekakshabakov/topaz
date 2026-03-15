@@ -1,5 +1,6 @@
 package kz.smilodon.backend.api;
 
+import jakarta.validation.Valid;
 import kz.smilodon.backend.dto.DocumentAddDTO;
 import kz.smilodon.backend.dto.DocumentReturnDTO;
 import kz.smilodon.backend.dto.FilterDTO;
@@ -23,7 +24,7 @@ public class DocumentApi {
     DocumentMapper mapper;
 
     @PostMapping("/add")
-    public DocumentReturnDTO addDocument(@RequestBody DocumentAddDTO document) {
+    public DocumentReturnDTO addDocument(@RequestBody @Valid DocumentAddDTO document) {
         log.info("Saving doc {}", document);
         return serv.add( mapper.toModel(document) );
     }

@@ -31,12 +31,10 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         CriteriaQuery<TwoFieldDocumentStat> cq = cb.createQuery(TwoFieldDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
-        // fields for analytics
         Path<String> field1 = root.get( groupField1 );
         Path<String> field2 = root.get( groupField2 );
         Expression<Integer> field = null;
 
-        // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
                 TwoFieldDocumentStat.class,
                 field1,
@@ -44,7 +42,6 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
                 cb.count(root)
         ));
 
-        // WHERE country <> 'Соединенные Штаты'
 //        cq.where(cb.notEqual(
 //                root.get("country"),
 //                "Соединенные Штаты"
@@ -53,10 +50,8 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
                 FilterCriteriaBuilder.createPredicate(root, cb, filter)
         );
 
-        // GROUP BY
         cq.groupBy(field1, field2);
 
-        // ORDER BY
         cq.orderBy(
                 cb.asc(field1),
                 cb.asc(field2)
@@ -72,13 +67,11 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         CriteriaQuery<RangeDocumentStat> cq = cb.createQuery(RangeDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
-        // fields for analytics
         Path<String> field1 = root.get( groupField );
 //        Path<String> field2 = root.get( timeField );
         Expression<String> timeExpr =
                 cb.function("date_trunc", String.class, cb.literal( dateDetail.getJpaName() ), root.get("publishedTimestamp"));
 
-        // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
                 RangeDocumentStat.class,
                 timeExpr,
@@ -86,7 +79,6 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
                 cb.count(root)
         ));
 
-        // WHERE country <> 'Соединенные Штаты'
 //        cq.where(cb.notEqual(
 //                root.get("country"),
 //                "Соединенные Штаты"
@@ -95,10 +87,8 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
                 FilterCriteriaBuilder.createPredicate(root, cb, filter)
         );
 
-        // GROUP BY
         cq.groupBy(field1, timeExpr);
 
-        // ORDER BY
         cq.orderBy(
                 cb.asc(field1),
                 cb.asc(timeExpr)
@@ -113,17 +103,14 @@ public class AnalyticsRepoImpl implements AnalyticsRepo {
         CriteriaQuery<SingleFieldDocumentStat> cq = cb.createQuery(SingleFieldDocumentStat.class);
         Root<Document> root = cq.from(Document.class);
 
-        // fields for analytics
         Path<String> fieldPath = root.get( field );
 
-        // SELECT new DocumentStat(field1, field2, count(*))
         cq.select(cb.construct(
                 SingleFieldDocumentStat.class,
                 fieldPath,
                 cb.count(root)
         ));
 
-        // WHERE country <> 'Соединенные Штаты'
 //        cq.where(cb.notEqual(
 //                root.get("country"),
 //                "Соединенные Штаты"

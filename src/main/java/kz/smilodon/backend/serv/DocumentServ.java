@@ -1,5 +1,6 @@
 package kz.smilodon.backend.serv;
 
+import kz.smilodon.backend.UniqueFieldException;
 import kz.smilodon.backend.dto.DocumentReturnDTO;
 import kz.smilodon.backend.dto.FilterDTO;
 import kz.smilodon.backend.entity.Document;
@@ -12,6 +13,7 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.domain.Specification;
@@ -30,8 +32,14 @@ public class DocumentServ {
 
     public DocumentReturnDTO add(Document document) {
         document.setPublishedTimestamp( ZonedDateTime.now() );
-        Document savedDocument = repo.save( document );
-        return mapper.toReturnDTO( savedDocument );
+        try {
+            Document savedDocument = repo.save(document);
+
+            return mapper.toReturnDTO( savedDocument );
+        } catch (DataIntegrityViolationException ex) {
+            log.error("Key constraint", ex);
+            throw new UniqueFieldException(ex);
+        }
     }
 
     public Page<DocumentReturnDTO> get(Integer page, Integer size, FilterDTO filter) {

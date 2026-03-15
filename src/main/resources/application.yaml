@@ -21,4 +21,4 @@ spring:
 app:
   batch-loader:
     load-batches: ${LOAD_BATCHES:true}
-    path: ${BATCHES_PATH:/home/aziz/Work/projects/mine/for_guys/data}
+    path: ${BATCHES_PATH:/home/aziz/Work/my_projects/topaz/data}

@@ -34,28 +34,33 @@ public class ChartApi {
             @RequestParam String field,
             @RequestParam("entry_amount") Integer entryAmount,
             @RequestParam("date_detail") DateDetail dateDetail,
+            @RequestParam(defaultValue = "false") Boolean includeOthers,
             @RequestBody(required = false) RangeFilterDTO filter
     ) {
         log.info("Got a range chart request; field - {}; range - {}", field, filter);
-        return serv.getRangeSeries(field, entryAmount, dateDetail, filter);
+        return serv.getRangeSeries(field, entryAmount, dateDetail, includeOthers, filter);
     }
 
     @PostMapping("/flat-chart-series")
     public FlatChartSeriesDTO getFlatChartSeries(
             @RequestParam String field,
+            @RequestParam(defaultValue = "20", name = "entry_amount") Integer entryAmount,
+            @RequestParam(defaultValue = "false") Boolean includeOthers,
             @RequestBody(required = false) FilterDTO filter
     ) {
         log.info("Got a flat chart series request; field - {}; filter - {}", field, filter);
-        return serv.getFlatChartSeries(field, filter);
+        return serv.getFlatChartSeries(field, filter, entryAmount, includeOthers);
     }
 
     @PostMapping("/flat-chart-nodes")
-    public FlatChartNodesDTO getFlatChart(
+    public FlatChartNodesDTO getFlatChartNodes(
             @RequestParam String field,
+            @RequestParam(defaultValue = "20", name = "entry_amount") Integer entryAmount,
+            @RequestParam(defaultValue = "false") Boolean includeOthers,
             @RequestBody(required = false) FilterDTO filter
     ) {
         log.info("Got a flat chart nodes request; field - {}; filter - {}", field, filter);
-        return serv.getFlatChartNodes(field, filter);
+        return serv.getFlatChartNodes(field, filter, entryAmount, includeOthers);
     }
 
 }

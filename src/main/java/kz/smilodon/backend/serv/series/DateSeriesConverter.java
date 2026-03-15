@@ -50,7 +50,8 @@ public class DateSeriesConverter {
             List<RangeDocumentStat> stats,
             String fieldName,
             String seriesFieldName,
-            Integer entryAmount
+            Integer entryAmount,
+            Boolean includeOthers
     ) {
         var sortedFieldOneDistinctValues = sortDateFieldByTotalCount( stats );
         if (entryAmount != null) sortedFieldOneDistinctValues = sortedFieldOneDistinctValues.stream()
@@ -63,7 +64,7 @@ public class DateSeriesConverter {
         List<NodeDTO> nodes = new ArrayList<>();
         fillNodes(fieldTwoDistinctValues, sortedFieldOneDistinctValues, statsMap, nodes);
 
-        addOthersNode(sortedFieldOneDistinctValues, fieldTwoDistinctValues, statsMap, nodes);
+        if (includeOthers) addOthersNode(sortedFieldOneDistinctValues, fieldTwoDistinctValues, statsMap, nodes);
 
         return new SeriesDTO(fieldName, sortedFieldOneDistinctValues, seriesFieldName, nodes);
     }

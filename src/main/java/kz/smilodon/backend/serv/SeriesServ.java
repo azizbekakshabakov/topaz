@@ -31,19 +31,19 @@ public class SeriesServ {
         return seriesConverter.convert( result, firstField, secondField, entryAmount );
     }
 
-    public SeriesDTO getRangeSeries(String field, Integer entryAmount, DateDetail dateDetail, RangeFilterDTO filter) {
+    public SeriesDTO getRangeSeries(String field, Integer entryAmount, DateDetail dateDetail, Boolean includeOthers, RangeFilterDTO filter) {
         List<RangeDocumentStat> result = repo.rangeAggregateBy( field, null, dateDetail, filter );
-        return dateSeriesConverter.convert( result, field, "time", null );
+        return dateSeriesConverter.convert( result, field, "time", null, includeOthers );
     }
 
-    public FlatChartSeriesDTO getFlatChartSeries(String field, FilterDTO filter) {
+    public FlatChartSeriesDTO getFlatChartSeries(String field, FilterDTO filter, int entryAmount, Boolean includeOthers) {
         List<SingleFieldDocumentStat> result = repo.getGroupStats(field, filter);
-        return new FlatChartSeriesDTO(field, flatChartProcessor.summarize(result));
+        return new FlatChartSeriesDTO(field, flatChartProcessor.summarize(result, entryAmount, includeOthers));
     }
 
-    public FlatChartNodesDTO getFlatChartNodes(String field, FilterDTO filter) {
+    public FlatChartNodesDTO getFlatChartNodes(String field, FilterDTO filter, int entryAmount, Boolean includeOthers) {
         List<SingleFieldDocumentStat> result = repo.getGroupStats(field, filter);
-        return new FlatChartNodesDTO(field, flatChartProcessor.summarize(result));
+        return new FlatChartNodesDTO(field, flatChartProcessor.summarize(result, entryAmount, includeOthers));
     }
 
 }
