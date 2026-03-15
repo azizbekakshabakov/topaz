@@ -13,6 +13,7 @@ import java.time.YearMonth;
 import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 @Service
@@ -44,7 +45,7 @@ public class DateSeriesConverter {
         return dates.stream()
                 .sorted()
                 .map(LocalDate::toString)
-                .toList();
+                .collect(Collectors.toList());
     }
 
     public SeriesDTO convert(

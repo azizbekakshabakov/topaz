@@ -37,7 +37,7 @@ public class ChartServ {
     public SeriesDTO getRangeSeries(String field, Integer entryAmount, DateDetail dateDetail, Boolean includeOthers, RangeFilterDTO filter) {
         List<RangeDocumentStat> stats = repo.rangeAggregateBy( field, null, dateDetail, filter );
         SeriesDTO series = dateSeriesConverter.convert( stats, field, "time", null, includeOthers );
-        forecastServ.addForecast( series );
+        forecastServ.addForecast( series, dateDetail );
         return series;
     }
 

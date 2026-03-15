@@ -4,12 +4,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Component
 public class HoltForecaster implements Forecaster {
 
-    private static final double ALPHA = 0.6D;
+    private static final double ALPHA = 0.9D;
     private static final double BETA = 0.2D;
 
     @Override
@@ -33,7 +32,8 @@ public class HoltForecaster implements Forecaster {
         long[] result = new long[periods];
 
         for (int m = 1; m <= periods; m++) {
-            result[m - 1] = (long) (level + m * trend);
+            long forecastValue = (long) (level + m * trend);
+            result[m - 1] = Math.max(0, forecastValue);
         }
 
         return Arrays.stream(result)
